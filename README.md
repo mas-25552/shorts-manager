@@ -38,6 +38,13 @@ Automated **LangGraph + Streamlit** chatbot that creates **9:16 stylized 3D anim
 
 `data/`, `projects/`, `exports/`, and `assets/` are mounted as volumes so your saved Shorts persist across restarts.
 
+## Pull Prebuilt Image (GitHub Container Registry)
+Every push to `main` automatically builds and publishes a ready-to-run image via GitHub Actions:
+```powershell
+docker run -p 8501:8501 -e GEMINI_API_KEY=your_key ghcr.io/<your-username>/<repo-name>:latest
+```
+Then open `http://localhost:8501`. *(Make sure the package visibility is set to **Public** under your GitHub Packages settings if you want anyone to pull it without logging in.)*
+
 ## Workflow (Approve in Chat)
 1. **Chat your idea** (e.g., *"اعمل شورت مضحك 30 ثانية عن..."* or *"Make a funny Levantine short about..."*).
 2. **Gate 1 — Script & Flow Prompts:** Review/revise the hook banner, Levantine voiceover script, per-short character design, optional Nano Banana character sheet prompt, and shot-by-shot Google Flow prompts.
