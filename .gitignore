@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+data/*.db
+data/*.db-shm
+data/*.db-wal
+projects/
+exports/
+caracters-manual/
+.DS_Store

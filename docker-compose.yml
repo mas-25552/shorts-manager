@@ -1,0 +1,14 @@
+services:
+  shorts-manager:
+    build: .
+    container_name: shorts-manager
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./projects:/app/projects
+      - ./exports:/app/exports
+      - ./assets:/app/assets
+    restart: unless-stopped
